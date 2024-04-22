@@ -32,25 +32,26 @@ _main:
 	push	offset opener
 	push	37
 	call	_write
+	add		esp, 8
 
-	;reset stack
-	add		esp, 12
+	;newLine
+	push	offset newLine
+	push	1
+	call	_write
+	add		esp, 8
+
+	;PrintNumber1 
+	push	offset	numberOne
+	push	10
+	call	_write
+	add		esp, 8
+
+	;reset from initial call
 	pop		ecx
 	pop		edx
 	pop		eax
 
-	push	offset newLine
-	push	1
-	call	_write
-	add		esp, 12
-
-	push	offset	numberOne
-	push	10
-	call	_write
-	add		esp, 12
-
 	;caller saved registers for _read
-
 	push	eax
 	push	edx
 	push	ecx
