@@ -131,6 +131,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <MASM Include="AToI.asm" />
+    <MASM Include="IToA.asm" />
     <MASM Include="main.asm" />
     <MASM Include="ReadConsole.asm" />
     <MASM Include="WriteConsole.asm" />

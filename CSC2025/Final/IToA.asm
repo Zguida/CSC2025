@@ -4,7 +4,7 @@
 .data
 	
 	integerValue	dw		?
-	answerBuffer	dw		?
+	answerBuffer	dd		?
 	value			dword	0
 
 
@@ -14,7 +14,10 @@ _IToA PROC near
 		push	ebp
 		mov		ebp, esp
 
+		push	edi
+
 		mov		ecx, offset answerBuffer
+		add		ecx, 8
 		mov		edx, 0
 		mov		edi, 10
 		mov		eax, [ebp+8]
@@ -23,7 +26,7 @@ _IToA PROC near
 		div		edi
 
 		add		edx, '0'
-		mov		[ecx], dx
+		mov		[ecx], dl
 		dec		ecx
 		
 		mov		edx, 0
@@ -32,6 +35,8 @@ _IToA PROC near
 		jne		_loop
 	
 		mov		eax, ecx
+
+		pop		edi
 		
 		mov		esp, ebp
 		pop		ebp

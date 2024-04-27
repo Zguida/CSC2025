@@ -1,9 +1,5 @@
 .386P
 .model flat
-extern _ExitProcess@4: near
-extern _WriteConsoleA@20: near
-extern _ReadConsoleA@20: near
-extern _GetStdHandle@4: near
 
 .data
 	
@@ -49,7 +45,6 @@ _AToI PROC near
 		sub		counter, 1
 
 		;Reset stack
-		add		esp, 8
 		pop		edx
 		pop		ecx
 		pop		eax
@@ -59,10 +54,11 @@ _AToI PROC near
 		jne		_bufferLoop
 
 		mov		eax, answer
+		mov		answer, 0
 
 		mov		esp, ebp
 		pop		ebp
-		ret
+		ret		8
 
 _AToI ENDP
 
@@ -90,7 +86,7 @@ multiplyTen PROC near
 	_end:
 		mov		eax, edx
 		pop		ebp
-		ret
+		ret		8
 
 multiplyTen ENDP
 

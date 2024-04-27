@@ -7,10 +7,10 @@ extern _GetStdHandle@4: near
 .data
 
 ;For readConsole
-inputHandle		dword	?
-readBuffer		dword	1024	DUP(00h)
-charsRead1		dword	?
-numCharToRead	dword	5
+inputHandle					dword	?
+readBuffer					dword	1024	DUP(00h)
+charsReadFromConsole		dd		?
+numCharToRead				dword	7
 
 .code
 
@@ -26,13 +26,13 @@ _read PROC near
 
 	;_readConsole(Handle, inputBuffer, #ofCharToRead, #ofCharRead)
 	push	0
-	push	offset charsRead1
+	push	offset charsReadFromConsole
 	push	numCharToRead
 	push	offset readBuffer
 	push	inputHandle
 	call	_ReadConsoleA@20 
 
-	mov		edx, charsRead1
+	mov		edx, charsReadFromConsole
 	mov		eax, offset [readBuffer]
 
 	mov		esp, ebp

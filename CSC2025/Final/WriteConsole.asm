@@ -4,6 +4,9 @@ extern _ExitProcess@4: near
 extern _WriteConsoleA@20: near
 extern _GetStdHandle@4: near
 
+
+;_write(written, #OfCharsToWrite)
+
 .data
 	
 	;For writeConsole
@@ -34,7 +37,7 @@ _write PROC near
 
 	mov		esp, ebp
 	pop		ebp
-	ret
+	ret		8
 
 _write ENDP
 
