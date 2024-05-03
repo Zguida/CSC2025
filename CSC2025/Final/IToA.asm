@@ -17,10 +17,11 @@ _IToA PROC near
 		push	edi
 
 		mov		ecx, offset answerBuffer
-		add		ecx, 8
+		add		ecx, 7
 		mov		edx, 0
 		mov		edi, 10
 		mov		eax, [ebp+8]
+
 	_loop:
 	
 		div		edi
@@ -31,16 +32,15 @@ _IToA PROC near
 		
 		mov		edx, 0
 		cmp		eax, 0
-
 		jne		_loop
-	
+		inc		ecx
 		mov		eax, ecx
 
 		pop		edi
 		
 		mov		esp, ebp
 		pop		ebp
-		ret		8
+		ret		4
 
 
 _IToA ENDP

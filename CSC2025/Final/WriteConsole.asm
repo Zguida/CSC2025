@@ -1,6 +1,5 @@
 .386P
 .model flat
-extern _ExitProcess@4: near
 extern _WriteConsoleA@20: near
 extern _GetStdHandle@4: near
 
@@ -19,8 +18,24 @@ _write PROC near
 	push	ebp
 	mov		ebp, esp
 
-	mov		edx, [ebp+8]
-	mov		ecx, [ebp+12]
+	mov		ecx, [ebp+8]
+
+	mov		edi, ecx
+	mov		esi, 0
+	mov		edx, 0
+
+	_counter:
+		mov		dl, [ecx]
+		cmp		edx, esi
+		je		_cont
+
+		inc		ecx
+		inc		numCharToWrite
+		jmp		_counter
+
+	_cont:
+
+	mov		edx, numCharToWrite
 
 	;_getStdHandle(Handle)
 	push	-11
@@ -31,13 +46,14 @@ _write PROC near
 	push	0
 	push	offset written
 	push	edx
-	push	ecx
+	push	edi
 	push	outputHandle
 	call	_WriteConsoleA@20
 
+	mov		numCharToWrite, 0
 	mov		esp, ebp
 	pop		ebp
-	ret		8
+	ret		4
 
 _write ENDP
 

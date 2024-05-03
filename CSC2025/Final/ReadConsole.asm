@@ -33,8 +33,10 @@ _read PROC near
 	call	_ReadConsoleA@20 
 
 	mov		edx, charsReadFromConsole
-	mov		eax, offset [readBuffer]
 
+
+
+	mov		eax, offset [readBuffer]
 	mov		esp, ebp
 	pop		ebp
 	ret

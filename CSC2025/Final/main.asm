@@ -2,9 +2,6 @@
 .386P
 .model flat
 extern _ExitProcess@4: near
-extern _WriteConsoleA@20: near
-extern _ReadConsoleA@20: near
-extern _GetStdHandle@4: near
 extern _write: near
 extern _read: near
 extern _AToI: near
@@ -13,11 +10,11 @@ extern _IToA: near
 
 .data
 
-	opener				byte	'Please enter two numbers to multiply.'
-	numberOne			byte	'Number 1: '
-	numberTwo			byte	'Number 2: '
-	multipliedValue		byte	'Your values multipled together equal: '
-	newLine				byte	10
+	opener				byte	'Please enter two numbers to multiply.', 0
+	numberOne			byte	'Number 1: ', 0
+	numberTwo			byte	'Number 2: ', 0
+	multipliedValue		byte	'Your values multipled together equal: ', 0
+	newLine				byte	10, 0
 	value1				dd		?
 	value2				dd		?
 	answer				dd		?
@@ -32,17 +29,14 @@ _main:
 
 	;Write Opener
 	push	offset opener
-	push	37
 	call	_write
 
 	;newLine
 	push	offset newLine
-	push	1
 	call	_write
 
 	;PrintNumber1 
 	push	offset	numberOne
-	push	10
 	call	_write
 
 	;reset from initial call
@@ -83,7 +77,6 @@ _main:
 
 	;Write Opener
 	push	offset numberTwo
-	push	10
 	call	_write
 
 
@@ -104,7 +97,6 @@ _main:
 
 	;newLine
 	push	offset newLine
-	push	1
 	call	_write
 
 	;Caller saved registers for _AToI
@@ -145,12 +137,10 @@ _main:
 
 	;Write multipliedValue
 	push	offset multipliedValue
-	push	38
 	call	_write
 
 	;Print Answer
-	push	answer
-	push	11
+	push	[answer]
 	call	_write
 
 	pop		ecx
